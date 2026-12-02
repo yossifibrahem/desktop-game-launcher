@@ -1,0 +1,55 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Settings" Width="530" SizeToContent="Height" ResizeMode="NoResize" ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner" Background="#0B1013" Foreground="#F2F6F5"
+        FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="14" UseLayoutRounding="True">
+    <StackPanel Margin="26">
+        <TextBlock Text="Settings" FontSize="30" FontWeight="SemiBold" Margin="0,0,0,19"/>
+        <Border Background="#11191D" BorderBrush="#27383C" BorderThickness="1" CornerRadius="13" Padding="17">
+            <StackPanel>
+                <TextBlock Text="Cover size" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                <UniformGrid Columns="3" Margin="0,0,0,16">
+                    <RadioButton x:Name="SmallCovers" GroupName="CoverSize" Style="{DynamicResource SettingChoice}"
+                                 Content="Small" Margin="0,0,6,0"/>
+                    <RadioButton x:Name="MediumCovers" GroupName="CoverSize" Style="{DynamicResource SettingChoice}"
+                                 Content="Medium" Margin="3,0"/>
+                    <RadioButton x:Name="LargeCovers" GroupName="CoverSize" Style="{DynamicResource SettingChoice}"
+                                 Content="Large" Margin="6,0,0,0"/>
+                </UniformGrid>
+                <TextBlock Text="Accent color" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                <UniformGrid Columns="3" Margin="0,0,0,18">
+                    <RadioButton x:Name="Mint" GroupName="AccentColor" Style="{DynamicResource SettingChoice}"
+                                 AutomationProperties.Name="Mint" Margin="0,0,6,0">
+                        <StackPanel Orientation="Horizontal">
+                            <Ellipse Width="9" Height="9" Fill="#8EF3CA" Margin="0,0,7,0"/>
+                            <TextBlock Text="Mint"/>
+                        </StackPanel>
+                    </RadioButton>
+                    <RadioButton x:Name="Violet" GroupName="AccentColor" Style="{DynamicResource SettingChoice}"
+                                 AutomationProperties.Name="Violet" Margin="3,0">
+                        <StackPanel Orientation="Horizontal">
+                            <Ellipse Width="9" Height="9" Fill="#C0ACFF" Margin="0,0,7,0"/>
+                            <TextBlock Text="Violet"/>
+                        </StackPanel>
+                    </RadioButton>
+                    <RadioButton x:Name="Amber" GroupName="AccentColor" Style="{DynamicResource SettingChoice}"
+                                 AutomationProperties.Name="Amber" Margin="6,0,0,0">
+                        <StackPanel Orientation="Horizontal">
+                            <Ellipse Width="9" Height="9" Fill="#FFCA79" Margin="0,0,7,0"/>
+                            <TextBlock Text="Amber"/>
+                        </StackPanel>
+                    </RadioButton>
+                </UniformGrid>
+                <Border BorderBrush="#27383C" BorderThickness="0,1,0,0" Padding="0,15,0,0">
+                    <CheckBox x:Name="MinimizeOnLaunch" Content="Minimize launcher when a game starts"
+                              Foreground="#F2F6F5" Padding="6,0,0,0"/>
+                </Border>
+            </StackPanel>
+        </Border>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,17,0,0">
+            <Button Content="Cancel" IsCancel="True" MinWidth="82" Margin="0,0,8,0"/>
+            <Button x:Name="SaveSettings" Content="_Save settings" IsDefault="True"
+                    MinWidth="108" Style="{DynamicResource PrimaryAction}"/>
+        </StackPanel>
+    </StackPanel>
+</Window>

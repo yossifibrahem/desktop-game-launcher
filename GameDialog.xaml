@@ -1,0 +1,38 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Width="590" SizeToContent="Height" ResizeMode="NoResize" ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner" Background="#0B1013" Foreground="#F2F6F5"
+        FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="14" UseLayoutRounding="True">
+    <StackPanel Margin="26">
+        <TextBlock Text="{Binding Title, RelativeSource={RelativeSource AncestorType=Window}}"
+                   FontSize="30" FontWeight="SemiBold" Margin="0,0,0,19"/>
+        <Border Background="#11191D" BorderBrush="#27383C" BorderThickness="1" CornerRadius="13" Padding="17">
+            <StackPanel>
+                <Label Content="Game _executable" Foreground="#F2F6F5" FontWeight="SemiBold" Padding="0,0,0,6"
+                       Target="{Binding ElementName=Executable}"/>
+                <DockPanel Margin="0,0,0,15">
+                    <Button x:Name="BrowseExecutable" DockPanel.Dock="Right" Content="_Browse…" Margin="8,0,0,0"
+                            AutomationProperties.Name="Browse for game executable"/>
+                    <TextBox x:Name="Executable" IsReadOnly="True" Background="#0C1417"
+                             AutomationProperties.Name="Game executable"/>
+                </DockPanel>
+                <Label Content="Display _name" Foreground="#F2F6F5" FontWeight="SemiBold" Padding="0,0,0,6"
+                       Target="{Binding ElementName=GameName}"/>
+                <TextBox x:Name="GameName" Background="#0C1417" AutomationProperties.Name="Display name" Margin="0,0,0,15"/>
+                <Label Content="Cover _image (optional)" Foreground="#F2F6F5" FontWeight="SemiBold" Padding="0,0,0,6"
+                       Target="{Binding ElementName=BrowseCover}"/>
+                <DockPanel>
+                    <Button x:Name="ClearCover" DockPanel.Dock="Right" Content="C_lear" Margin="7,0,0,0"/>
+                    <Button x:Name="BrowseCover" DockPanel.Dock="Right" Content="_Choose image" Margin="8,0,0,0"/>
+                    <TextBlock x:Name="CoverLabel" VerticalAlignment="Center" Foreground="#A0AEAF" TextTrimming="CharacterEllipsis"/>
+                </DockPanel>
+            </StackPanel>
+        </Border>
+        <TextBlock x:Name="Error" Foreground="#FFB0BD" TextWrapping="Wrap" Margin="0,12,0,0"
+                   Visibility="Collapsed" AutomationProperties.LiveSetting="Assertive"/>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,17,0,0">
+            <Button Content="Cancel" IsCancel="True" MinWidth="82" Margin="0,0,8,0"/>
+            <Button x:Name="SaveGame" Content="_Save game" IsDefault="True" MinWidth="103" Style="{DynamicResource PrimaryAction}"/>
+        </StackPanel>
+    </StackPanel>
+</Window>
